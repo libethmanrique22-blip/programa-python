@@ -1,0 +1,36 @@
+# Problema 3: Control de inventario y reabastecimiento
+# Estudiante: Libeth Manrique
+# Curso: Fundamentos de Programación - 213022
+
+def calcular_pedido(stock_actual, stock_minimo):
+    """Devuelve la cantidad exacta a pedir de un artículo."""
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+
+def main():
+    # Matriz: [Código, Nombre, Stock actual, Stock mínimo requerido]
+    inventario = [
+        ["A01", "Tornillos", 40, 100],
+        ["A02", "Tuercas", 150, 80],
+        ["A03", "Arandelas", 25, 60],
+        ["A04", "Pernos", 90, 90],
+        ["A05", "Clavos", 10, 45]
+    ]
+
+    print("INFORME DE REABASTECIMIENTO")
+    print("-" * 45)
+
+    for articulo in inventario:
+        nombre = articulo[1]
+        stock_actual = articulo[2]
+        stock_minimo = articulo[3]
+
+        cantidad = calcular_pedido(stock_actual, stock_minimo)
+        print(f"{nombre}: solicitar {cantidad} unidades")
+
+
+if __name__ == "__main__":
+    main()
